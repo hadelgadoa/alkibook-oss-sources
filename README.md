@@ -1,6 +1,6 @@
 # alkibook-oss-sources
 
-## Código fuente de los componentes de terceros de AlkiBook 1.0.4 a 1.3.0
+## Código fuente de los componentes de terceros de AlkiBook 1.0.0 a 1.3.0
 
 > **BORRADOR PRIVADO. No publicado.** Contenido preparado para el repositorio `github.com/hadelgadoa/alkibook-oss-sources` (inicialmente privado). Quedan marcados «[PENDIENTE: …]» solo los datos que dependen de hechos aún no ocurridos o de la aprobación del titular.
 
@@ -10,9 +10,9 @@ Este repositorio contiene **solo código de terceros**: el código fuente corres
 
 ## Qué versiones cubre esta página
 
-AlkiBook para Android, **versiones 1.0.4 a 1.3.0** (versionCode 5 a 20), distribuidas por Google Play desde el 1 de septiembre de 2026 (fecha de subida de la versión 1.0.4; la primera distribución pudo ser posterior) hasta la fecha en que 1.4.0 reemplace a 1.3.0 [PENDIENTE: fecha real de reemplazo; al 26 de diciembre de 2026, 1.3.0 sigue disponible]. Las versiones 1.0.0 a 1.0.3 (versionCode 1 a 4, agosto 2026) se distribuyeron solo en una prueba cerrada; los registros del desarrollo indican que la voz neuronal formó parte del producto desde el comienzo, por lo que, por precaución, esta oferta las incluye también.
+AlkiBook para Android, **versiones 1.0.4 a 1.3.0** (versionCode 5 a 20; esta oferta se extiende también a las versiones 1.0.0 a 1.0.3, versionCode 1 a 4, sin que se hayan verificado sus binarios ni sus dependencias exactas), distribuidas por Google Play desde el 1 de septiembre de 2026 (fecha de subida de la versión 1.0.4; la primera distribución pudo ser posterior) hasta que 1.4.0 reemplace a 1.3.0 (1.3.0 sigue en distribución al 26 de diciembre de 2026; la fecha del reemplazo se añadirá cuando ocurra). Las versiones 1.0.0 a 1.0.3 (versionCode 1 a 4, agosto 2026) se distribuyeron solo en una prueba cerrada; los registros del desarrollo indican que la voz neuronal formó parte del producto desde el comienzo, por lo que, por precaución, esta oferta las incluye también.
 
-Esas versiones incluían la biblioteca de síntesis de voz **sherpa-onnx 1.12.14**, que lleva dentro **eSpeak NG**, un programa con licencia **GNU GPL versión 3 o posterior**. Por eso, quien recibió esas versiones tiene derecho a recibir el código fuente correspondiente de esos componentes, y aquí está completo, para descargarlo directamente y gratis.
+Esas versiones incluían la biblioteca de síntesis de voz **sherpa-onnx 1.12.14**, que lleva dentro **eSpeak NG**, un programa con licencia **GNU GPL versión 3 o posterior**. Por eso, quien recibió esas versiones tiene derecho a recibir el código fuente correspondiente de esos componentes. Aquí se ofrece, para descargarlo directamente y gratis, **el código fuente que hemos reunido y verificado hasta ahora**; los elementos que siguen pendientes de recopilar o verificar se declaran expresamente en este documento y no se presentan como completos.
 
 Si tienes una versión de AlkiBook anterior a 1.4.0 que no esté en esa lista y quieres saber qué contiene, escríbenos (ver «Contacto»).
 
@@ -53,9 +53,13 @@ Todo el código está copiado aquí, en las versiones exactas que fija la compil
 | `fuentes/dependencias/cppinyin-0.10.tar.gz` | v0.10 | Apache-2.0 |
 | `fuentes/dependencias/hclust-cpp-2024-09-29.tar.gz` | hclust-cpp (fastcluster), etiqueta `2024-09-29` | BSD-2-Clause |
 | `fuentes/onnxruntime/onnxruntime-android-1.17.1.zip` | Paquete **ya compilado** de ONNX Runtime 1.17.1 (encabezados y bibliotecas) que la compilación de sherpa-onnx usa para enlazar. No es código fuente: es el único archivo compilado del repositorio y se incluye porque sin él no se puede compilar. Su código fuente es el de la fila siguiente | MIT |
-| «Releases» de este repositorio: `onnxruntime-v1.17.1-src.tar.gz` (SHA-256 `0dfdb78d76caf87d88e50f8c9761066626f6591e19173121c448596ad89b5fb2`) | Código fuente de ONNX Runtime, etiqueta `v1.17.1`, commit `8f5c79cb63f09ef1302e85081093a3fe4da1bc7d` (231 MB, generado con `git archive` del commit; árbol Git `fbfdd237d129189e7fdd2ee326a52eac2de52c8c`) | MIT |
+| «Releases» de este repositorio: `onnxruntime-v1.17.1-src.tar.gz` (SHA-256 `0dfdb78d76caf87d88e50f8c9761066626f6591e19173121c448596ad89b5fb2`) | Código fuente de ONNX Runtime, etiqueta `v1.17.1`, commit `8f5c79cb63f09ef1302e85081093a3fe4da1bc7d` (231 MB; 231.228.571 bytes; generado con `git archive` del commit; árbol Git `fbfdd237d129189e7fdd2ee326a52eac2de52c8c`) | MIT |
 | `modificaciones/` | Cambios de las bifurcaciones de eSpeak NG y piper-phonemize frente a sus proyectos originales: lista de commits y diferencias completas | Las del componente |
 | `licencias/GPL-3.0.txt` | Texto completo de la GNU GPL versión 3 | — |
+
+**Limitación declarada (ONNX Runtime).** El archivo de ONNX Runtime es el árbol exacto del commit `8f5c79cb63f09ef1302e85081093a3fe4da1bc7d` y **no incluye** (a) los tres submódulos de `cmake/external`: `onnx` (`https://github.com/onnx/onnx.git`, revisión `b86cc54efce19530fb953e4b21f57e6b3888534c`), `libprotobuf-mutator` (`https://github.com/google/libprotobuf-mutator.git`, `7a2ed51a6b682a83e345ff49fc4cfd7ca47550db`) y `emsdk` (`https://github.com/emscripten-core/emsdk.git`, `4e2496141eda15040c44e9bbf237a1326368e34c`); ni (b) las demás dependencias que ONNX Runtime descarga al compilarse, listadas con su origen y suma de verificación en `cmake/deps.txt` del propio archivo. Los submódulos y dependencias se obtienen de esos repositorios oficiales; **su recopilación dentro de este repositorio está en curso y todavía no está verificada**.
+
+Esta publicación no determina el alcance de la licencia GPL sobre otras partes de AlkiBook; se limita a ofrecer el código fuente de los componentes de terceros indicados.
 | `COMPILAR.md` | Cómo se compilan las bibliotecas y el AAR | — |
 
 Las licencias exactas de cada dependencia están en el archivo de licencia que trae su propio código; la tabla las resume.
@@ -76,9 +80,9 @@ Ver `COMPILAR.md`.
 
 AlkiBook se distribuyó por internet, a través de Google Play. Por eso el código fuente correspondiente se ofrece de la misma forma, por internet, en este repositorio:
 
-- **Descarga directa y gratis**, sin cuenta ni registro: botón «Code» > «Download ZIP» de GitHub, o cada archivo por separado. Todos los archivos están en este repositorio, salvo el código fuente de ONNX Runtime (233 MB), que por su tamaño está adjunto a la publicación «ONNX Runtime 1.17.1 (código fuente)» en la sección «Releases» de este mismo repositorio.
+- **Descarga directa y gratis**, sin cuenta ni registro: botón «Code» > «Download ZIP» de GitHub, o cada archivo por separado. Todos los archivos están en este repositorio, salvo el código fuente de ONNX Runtime (231 MB; 231.228.571 bytes), que por su tamaño está adjunto a la publicación «ONNX Runtime 1.17.1 (código fuente)» en la sección «Releases» de este mismo repositorio.
 - **Sin costo:** no se cobra nada por el código fuente y no hace falta comprar ni instalar nada para descargarlo.
-- **Indicaciones junto a la app:** la ficha de AlkiBook en Google Play y las notas de la versión 1.4.0 dicen dónde está este repositorio. [PENDIENTE: confirmar al publicar, con la aprobación del titular.]
+- **Indicaciones junto a la app:** la ficha de AlkiBook en Google Play y las notas de la versión 1.4.0 dicen dónde está este repositorio. Estas indicaciones se activarán cuando el titular publique este repositorio.
 - **Huellas:** `SHA256SUMS.txt` permite comprobar que cada archivo es el que corresponde.
 
 Además, quien no pueda descargarlo puede pedirlo por correo (ver «Disponibilidad y contacto»). Esa oferta complementa la descarga directa; no la reemplaza.
@@ -89,7 +93,7 @@ eSpeak NG es software libre: puedes usarlo, estudiarlo, modificarlo y redistribu
 
 ## Disponibilidad y contacto
 
-Este repositorio se mantendrá disponible y gratis al menos hasta el [PENDIENTE: tres años después de la fecha real de reemplazo de 1.3.0].
+Este repositorio se mantendrá disponible y gratis al menos hasta tres años después de la fecha en que 1.4.0 reemplace a 1.3.0 (fecha que se añadirá cuando ocurra).
 
 Si no puedes descargarlo o necesitas otra forma de recibirlo, escribe a alkimiaproducts@gmail.com. Lo enviamos sin costo.
 
@@ -97,4 +101,4 @@ Si no puedes descargarlo o necesitas otra forma de recibirlo, escribe a alkimiap
 
 ## English summary
 
-AlkiBook for Android, **versions 1.0.4 to 1.3.0** (versionCode 5 to 20), included the speech library **sherpa-onnx 1.12.14** (official AAR, unmodified, SHA-256 `5a629a89…29b9`), which statically links **eSpeak NG (GPL-3.0-or-later)**, and shipped the compiled `espeak-ng-data` files. This repository contains only third-party code. It provides the complete Corresponding Source of those components, for direct download free of charge and without registration (ONNX Runtime source, 233 MB, is attached to a release of this repository): sherpa-onnx at tag `v1.12.14` with its build scripts, eSpeak NG (fork `csukuangfj/espeak-ng` at `f6fed6c5`), piper-phonemize (fork at `78a788e0`), every build dependency at the exact versions and hashes pinned by the sherpa-onnx build, ONNX Runtime 1.17.1, the forks' changes against upstream (`modificaciones/`), build instructions (`COMPILAR.md`) and the GPL-3.0 text. AlkiBook did not modify any of these components. **Since version 1.4.0, AlkiBook no longer includes eSpeak NG.** Contact: [PENDING: actual replacement date of 1.3.0]; contact: alkimiaproducts@gmail.com.
+AlkiBook for Android, **versions 1.0.4 to 1.3.0** (versionCode 5 to 20; this offer also extends to versions 1.0.0 to 1.0.3, versionCode 1 to 4, whose binaries and exact dependencies have not been verified), included the speech library **sherpa-onnx 1.12.14** (official AAR, unmodified, SHA-256 `5a629a89…29b9`), which statically links **eSpeak NG (GPL-3.0-or-later)**, and shipped the compiled `espeak-ng-data` files. This repository contains only third-party code. It provides the Corresponding Source of those components as assembled and verified so far (limitations are stated in the Spanish section above: the ONNX Runtime submodules and build-time dependencies are still being collected), for direct download free of charge and without registration (ONNX Runtime source, 231 MB, is attached to a release of this repository): sherpa-onnx at tag `v1.12.14` with its build scripts, eSpeak NG (fork `csukuangfj/espeak-ng` at `f6fed6c5`), piper-phonemize (fork at `78a788e0`), every build dependency pinned by the sherpa-onnx build, ONNX Runtime 1.17.1 (source tree only, without its submodules), the forks' changes against upstream (`modificaciones/`), build instructions (`COMPILAR.md`) and the GPL-3.0 text. AlkiBook did not modify any of these components. **Since version 1.4.0, AlkiBook no longer includes eSpeak NG.** This publication does not determine the scope of the GPL over other parts of AlkiBook. Version 1.3.0 is still being distributed as of 2026-12-26; the date of its replacement will be added when it happens. Contact: alkimiaproducts@gmail.com.

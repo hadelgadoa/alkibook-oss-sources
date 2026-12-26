@@ -1,4 +1,4 @@
-# Cómo se compilan las bibliotecas de sherpa-onnx 1.12.14 incluidas en AlkiBook 1.0.4 a 1.3.0
+# Cómo se compilan las bibliotecas de sherpa-onnx 1.12.14 incluidas en AlkiBook 1.0.0 a 1.3.0 (1.0.0 a 1.0.3 sin verificar)
 
 > **BORRADOR PRIVADO. No publicado.**
 
