@@ -1,6 +1,7 @@
+705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da *./.gitattributes
 ce178ab21436ff4eebebed89060403a61d7e88253ab87204e71f3cf443b65bc8 *./COMPILAR.md
-3e64b45656c7f53bd08f6228618cf49e9a4cdfcc3fd1c2d88dd58610c5dafab1 *./OFERTA_ESCRITA.md
-99fa9f354d315646ca183f4a2fa65f8ae306a7b5fdcc9713fcea2580f7d5f46c *./README.md
+e2e12eac06d3f08fe5c0a12764bac4c4a42d86e7516ab61324122d0fa1a855b6 *./OFERTA_ESCRITA.md
+0013c38c104143bf51738f4aff7e29c0eac0097f28116dee779e6fb67f57bf86 *./README.md
 abe6584d7ee56829e8f4b5fbda3b50ecdf49a13be8e413a78d1b0d5d5c019982 *./fuentes/dependencias/cppinyin-0.10.tar.gz
 03e5264687f0efaef05487a07d49c3f4c0f743347bfbf825df4b30cc75ac5288 *./fuentes/dependencias/cppjieba-sherpa-onnx-2024-04-19.tar.gz
 8586084f71f9bde545ee7fa6d00288b264a2b7ac3607b974e54d13e7162c1c72 *./fuentes/dependencias/eigen-3.4.0.tar.gz
@@ -20,5 +21,5 @@ fdeb28da375604f0fd73fc28f97e79f0aa8d528f0c887fd6e9f31e1ccb4d48d2 *./modificacion
 50b4b84ceb82b9fee73cd1316f7cbf11f768e019a20651f945141ba0961a5513 *./modificaciones/espeak-ng_commits.txt
 ac6381609315f5482ca0f13805bf60bd5176b0a15b8680d106f13c46d48a1f43 *./modificaciones/piper-phonemize_commits.txt
 08ed401ee7f2fd09317c2ba444f72ff614bf5fece2f4c4105d80eb359b4a8928 *./modificaciones/piper-phonemize_fccd4f33..78a788e0.patch
-# Adjunto de la publicación «ONNX Runtime 1.17.1 (código fuente)» (no está en el árbol de Git; 233 MB). SHA-256 declarado por Duet, PENDIENTE de verificar con el archivo recibido:
-88335a1ccbccccb35d5d3aaadee090a9745cf90d97ca87c4a3ac5c4b694b7b17  onnxruntime-v1.17.1-src.tar.gz
+# Adjunto de la publicacion "ONNX Runtime 1.17.1 (codigo fuente)" (no esta en el arbol de Git)
+0dfdb78d76caf87d88e50f8c9761066626f6591e19173121c448596ad89b5fb2  onnxruntime-v1.17.1-src.tar.gz
