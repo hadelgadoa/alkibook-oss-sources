@@ -1,0 +1,670 @@
+diff --git a/.github/workflows/build-wheel-linux.yaml b/.github/workflows/build-wheel-linux.yaml
+new file mode 100644
+index 0000000..0108135
+--- /dev/null
++++ b/.github/workflows/build-wheel-linux.yaml
+@@ -0,0 +1,151 @@
++name: build-wheels-linux
++
++on:
++  push:
++    branches:
++      - wheel
++
++    tags:
++      - '*'
++  workflow_dispatch:
++
++concurrency:
++  group: build-wheels-linux-${{ github.ref }}
++  cancel-in-progress: true
++
++jobs:
++  build_wheels_linux:
++    name: ${{ matrix.python-version }}
++    runs-on: ${{ matrix.os }}
++    strategy:
++      fail-fast: false
++      matrix:
++        os: [ubuntu-latest]
++        python-version: ["cp37", "cp38", "cp39", "cp310", "cp311", "cp312"]
++
++    steps:
++      - uses: actions/checkout@v4
++
++      # see https://cibuildwheel.readthedocs.io/en/stable/changelog/
++      # for a list of versions
++      - name: Build wheels
++        uses: pypa/cibuildwheel@v2.15.0
++        env:
++          CIBW_BEFORE_BUILD: |
++            echo "Install espeak-ng"
++            git clone https://github.com/csukuangfj/espeak-ng
++            cd espeak-ng
++            git fetch
++            git checkout sherpa-onnx
++            mkdir my-build
++            cd my-build
++
++            cmake \
++              -DBUILD_ESPEAK_NG_TESTS=OFF \
++              -DBUILD_SHARED_LIBS=ON \
++              -DCMAKE_INSTALL_PREFIX=./install \
++              -DUSE_MBROLA=OFF \
++              -DUSE_LIBSONIC=OFF \
++              -DUSE_LIBPCAUDIO=OFF \
++              -DUSE_KLATT=OFF \
++              -DUSE_SPEECHPLAYER=OFF \
++              -DESPEAK_COMPAT=OFF \
++              -DEXTRA_cmn=ON \
++              -DEXTRA_ru=ON \
++              ..
++            make -j
++            make install
++
++            cd ../..
++
++            echo "build piper-phonemize"
++
++            pwd
++            ls -lh
++
++            mkdir my-build
++
++            ls -lh
++
++            cd my-build
++            pwd
++            ls -lh
++
++            echo "espeak install dir"
++            ls -lh /project/espeak-ng/my-build/install
++
++            cmake \
++              -DESPEAK_NG_DIR=/project/espeak-ng/my-build/install \
++              -DCMAKE_INSTALL_PREFIX=./install \
++              -DBUILD_PIPER_PHONMIZE_TESTS=OFF \
++              -DBUILD_PIPER_PHONMIZE_EXE=OFF \
++              ..
++
++            make -j
++            make install
++
++            cp -a /project/espeak-ng/my-build/install/share/espeak-ng-data ../piper_phonemize/
++            cp -a ./install/share/*.ort ../
++            pwd
++            ls -lh
++            ls -lh ./install
++            ls -lh ./install/share
++            ls -lh ./install/lib
++            ls -lh ..
++
++            if [ -d ./install/lib64 ]; then
++              mkdir -p ./install/lib
++              cp -av ./install/lib64/* ./install/lib/
++            fi
++
++            ls -lh ./install/lib
++
++            cd ..
++            ls -lh
++
++          CIBW_BUILD: "${{ matrix.python-version}}-* "
++          CIBW_SKIP: "cp27-* cp35-* cp36-* *-win32 pp* *-musllinux* *-manylinux_i686"
++          CIBW_BUILD_VERBOSITY: 3
++          CIBW_ENVIRONMENT_LINUX: LD_LIBRARY_PATH='/project/my-build/install/lib'
++
++      - name: Display wheels
++        shell: bash
++        run: |
++          ls -lh ./wheelhouse/
++
++      - name: Release to csukuangfj/piper-phonemize
++        uses: svenstaro/upload-release-action@v2
++        with:
++          file_glob: true
++          file: wheelhouse/*.whl
++          overwrite: true
++          tag: 2023.12.5
++
++      - name: Publish to huggingface
++        env:
++          HF_TOKEN: ${{ secrets.HF_TOKEN }}
++        uses: nick-fields/retry@v2
++        with:
++          max_attempts: 20
++          timeout_seconds: 200
++          shell: bash
++          command: |
++            git config --global user.email "csukuangfj@gmail.com"
++            git config --global user.name "Fangjun Kuang"
++
++            rm -rf huggingface
++            export GIT_LFS_SKIP_SMUDGE=1
++
++            git clone https://huggingface.co/csukuangfj/piper-phonemize-wheels huggingface
++            cd huggingface
++            git lfs track "*.whl"
++            git fetch
++            git pull
++            git merge -m "merge remote" --ff origin main
++
++            cp -v ../wheelhouse/*.whl .
++
++            git status
++            git add .
++            git commit -m "add more wheels"
++            git push https://csukuangfj:$HF_TOKEN@huggingface.co/csukuangfj/piper-phonemize-wheels main
+diff --git a/.github/workflows/build-wheel-macos-x86_64.yaml b/.github/workflows/build-wheel-macos-x86_64.yaml
+new file mode 100644
+index 0000000..2faac22
+--- /dev/null
++++ b/.github/workflows/build-wheel-macos-x86_64.yaml
+@@ -0,0 +1,182 @@
++name: build-wheels-macos-x86_64
++
++on:
++  push:
++    branches:
++      - wheel
++      - sherpa-onnx
++
++    tags:
++      - '*'
++  workflow_dispatch:
++
++concurrency:
++  group: build-wheels-macos-x86_64-${{ github.ref }}
++  cancel-in-progress: true
++
++jobs:
++  build_wheels_macos_x86-64:
++    name: ${{ matrix.python-version }}
++    runs-on: ${{ matrix.os }}
++    strategy:
++      fail-fast: false
++      matrix:
++        os: [macos-latest]
++        python-version: ["cp37", "cp38", "cp39", "cp310", "cp311", "cp312"]
++
++    steps:
++      - uses: actions/checkout@v4
++
++      # see https://cibuildwheel.readthedocs.io/en/stable/changelog/
++      # for a list of versions
++      - name: Build wheels
++        uses: pypa/cibuildwheel@v2.15.0
++        env:
++          CIBW_BEFORE_BUILD: |
++            my_project=/Users/runner/work/piper-phonemize/piper-phonemize
++
++            echo "Install espeak-ng"
++            git clone https://github.com/csukuangfj/espeak-ng
++            cd espeak-ng
++            git fetch
++            git checkout sherpa-onnx
++            mkdir my-build
++            cd my-build
++
++            cmake \
++              -DBUILD_ESPEAK_NG_TESTS=OFF \
++              -DBUILD_SHARED_LIBS=ON \
++              -DCMAKE_INSTALL_PREFIX=./install \
++              -DUSE_MBROLA=OFF \
++              -DUSE_LIBSONIC=OFF \
++              -DUSE_LIBPCAUDIO=OFF \
++              -DUSE_KLATT=OFF \
++              -DUSE_SPEECHPLAYER=OFF \
++              -DESPEAK_COMPAT=OFF \
++              -DEXTRA_cmn=ON \
++              -DEXTRA_ru=ON \
++              ..
++            make -j
++            make install
++
++            cd ../..
++
++            echo "build piper-phonemize"
++
++            pwd
++            ls -lh
++
++            mkdir my-build
++
++            ls -lh
++
++            cd my-build
++            pwd
++            ls -lh
++
++            echo "espeak install dir"
++            ls -lh $my_project/espeak-ng/my-build/install
++
++            cmake \
++              -DESPEAK_NG_DIR=$my_project/espeak-ng/my-build/install \
++              -DCMAKE_INSTALL_PREFIX=./install \
++              -DBUILD_PIPER_PHONMIZE_TESTS=OFF \
++              -DBUILD_PIPER_PHONMIZE_EXE=OFF \
++              ..
++
++            make -j
++            make install
++
++            cp -a $my_project/espeak-ng/my-build/install/share/espeak-ng-data ../piper_phonemize/
++            cp -a $my_project/espeak-ng/my-build/install/lib/*.dylib ../piper_phonemize/
++
++            cp -a ./install/share/*.ort ../
++            pwd
++            ls -lh
++            ls -lh ./install
++            ls -lh ./install/share
++            ls -lh ./install/lib
++            ls -lh ..
++
++            if [ -d ./install/lib64 ]; then
++              mkdir -p ./install/lib
++              cp -av ./install/lib64/* ./install/lib/
++            fi
++
++            ls -lh ./install/lib
++            cp -v ./install/lib/libonnxruntime.1*.dylib ../piper_phonemize/
++
++            cd ..
++            ls -lh
++            ls -lh ./piper_phonemize
++
++          CIBW_BUILD: "${{ matrix.python-version}}-* "
++          CIBW_ARCHS: "x86_64"
++          CIBW_BUILD_VERBOSITY: 3
++          # CIBW_ENVIRONMENT: |
++          #   DYLD_LIBRARY_PATH='/Users/runner/work/piper-phonemize/piper-phonemize/my-build/install/lib'
++          #   LD_LIBRARY_PATH='/Users/runner/work/piper-phonemize/piper-phonemize/my-build/install/lib'
++
++          #  Don't repair macOS wheels
++          # CIBW_REPAIR_WHEEL_COMMAND_MACOS: ""
++
++      - name: Display wheels
++        shell: bash
++        run: |
++          ls -lh ./wheelhouse/
++
++      - name: Remove extra files
++        shell: bash
++        run: |
++          cd ./wheelhouse/
++
++          ls -lh
++          filename=$(ls)
++          echo "filename is $filename"
++          mkdir t
++          cd t
++          unzip ../$filename
++          ls -lh piper_phonemize
++          rm -v piper_phonemize/*dylib*
++          zip -r $filename .
++          mv $filename ../
++          cd ..
++          rm -rf t
++          ls -lh
++
++      - name: Release to csukuangfj/piper-phonemize
++        uses: svenstaro/upload-release-action@v2
++        with:
++          file_glob: true
++          file: wheelhouse/*.whl
++          overwrite: true
++          tag: 2023.12.5
++
++      - name: Publish to huggingface
++        env:
++          HF_TOKEN: ${{ secrets.HF_TOKEN }}
++        uses: nick-fields/retry@v2
++        with:
++          max_attempts: 20
++          timeout_seconds: 200
++          shell: bash
++          command: |
++            git config --global user.email "csukuangfj@gmail.com"
++            git config --global user.name "Fangjun Kuang"
++
++            rm -rf huggingface
++            export GIT_LFS_SKIP_SMUDGE=1
++
++            git clone https://huggingface.co/csukuangfj/piper-phonemize-wheels huggingface
++            cd huggingface
++            git lfs track "*.whl"
++            git fetch
++            git pull
++            git merge -m "merge remote" --ff origin main
++
++            cp -v ../wheelhouse/*.whl .
++
++            git status
++            git add .
++            git commit -m "add more wheels"
++            git push https://csukuangfj:$HF_TOKEN@huggingface.co/csukuangfj/piper-phonemize-wheels main
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index b3a144d..30940a2 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -17,84 +17,30 @@ if(MSVC)
+ 
+ elseif(NOT APPLE)
+     # Linux flags
+-    string(APPEND CMAKE_CXX_FLAGS " -Wall -Wextra -Wl,-rpath,'$ORIGIN'")
++    string(APPEND CMAKE_CXX_FLAGS " -Wall -Wextra ")
+     string(APPEND CMAKE_C_FLAGS " -Wall -Wextra")
+ endif()
+ 
++option(BUILD_SHARED_LIBS "Whether to build shared libraries" ON)
++option(BUILD_PIPER_PHONMIZE_EXE "Whether to build piper_phonemize_exe" ON)
++option(BUILD_PIPER_PHONMIZE_TESTS "Whether to build tests" ON)
++option(ENABLE_PIPER_PHONMIZE_SONAME "Whether to enable soname" ON)
++
+ add_library(
+-    piper_phonemize SHARED
++    piper_phonemize
+     src/phonemize.cpp
+     src/phoneme_ids.cpp
+-    src/tashkeel.cpp
+     src/shared.cpp
+ )
+ 
+-set_target_properties(piper_phonemize PROPERTIES
++if(ENABLE_PIPER_PHONMIZE_SONAME)
++  set_target_properties(piper_phonemize PROPERTIES
+     VERSION ${PROJECT_VERSION}
+     SOVERSION ${PROJECT_VERSION_MAJOR}
+-)
+-
+-# ---- onnxruntime ---
+-
+-# Look for onnxruntime files in <root>/lib
+-if(NOT DEFINED ONNXRUNTIME_DIR)
+-    if(NOT DEFINED ONNXRUNTIME_VERSION)
+-        set(ONNXRUNTIME_VERSION "1.14.1")
+-    endif()
+-
+-    if(WIN32)
+-        # Windows x86-64
+-        set(ONNXRUNTIME_PREFIX "onnxruntime-win-x64-${ONNXRUNTIME_VERSION}")
+-        set(ONNXRUNTIME_EXT "zip")
+-    elseif (APPLE)
+-        if(CMAKE_SYSTEM_PROCESSOR STREQUAL x86_64)
+-            # MacOS x86-64
+-            set(ONNXRUNTIME_PREFIX "onnxruntime-osx-x86_64-${ONNXRUNTIME_VERSION}")
+-        elseif(CMAKE_SYSTEM_PROCESSOR STREQUAL arm64)
+-            # MacOS Apple Silicon
+-            set(ONNXRUNTIME_PREFIX "onnxruntime-osx-arm64-${ONNXRUNTIME_VERSION}")
+-        else()
+-            message(FATAL_ERROR "Unsupported architecture for onnxruntime")
+-        endif()
+-
+-        set(ONNXRUNTIME_EXT "tgz")
+-    else()
+-        if(CMAKE_SYSTEM_PROCESSOR STREQUAL x86_64)
+-            # Linux x86-64
+-            set(ONNXRUNTIME_PREFIX "onnxruntime-linux-x64-${ONNXRUNTIME_VERSION}")
+-        elseif(CMAKE_SYSTEM_PROCESSOR STREQUAL aarch64)
+-            # Linux ARM 64-bit
+-            set(ONNXRUNTIME_PREFIX "onnxruntime-linux-aarch64-${ONNXRUNTIME_VERSION}")
+-        elseif(CMAKE_SYSTEM_PROCESSOR STREQUAL armv7l)
+-            # Linux ARM 32-bit
+-            set(ONNXRUNTIME_PREFIX "onnxruntime-linux-arm32-${ONNXRUNTIME_VERSION}")
+-            set(ONNXRUNTIME_URL "https://github.com/synesthesiam/prebuilt-apps/releases/download/v1.0/onnxruntime-linux-arm32-${ONNXRUNTIME_VERSION}.tgz")
+-        else()
+-            message(FATAL_ERROR "Unsupported architecture for onnxruntime")
+-        endif()
+-
+-        set(ONNXRUNTIME_EXT "tgz")
+-    endif()
+-
+-    if(NOT DEFINED ONNXRUNTIME_URL)
+-        set(ONNXRUNTIME_URL "https://github.com/microsoft/onnxruntime/releases/download/v${ONNXRUNTIME_VERSION}/${ONNXRUNTIME_PREFIX}.${ONNXRUNTIME_EXT}")
+-    endif()
+-
+-    set(ONNXRUNTIME_FILENAME "${ONNXRUNTIME_PREFIX}.${ONNXRUNTIME_EXT}")
+-    set(ONNXRUNTIME_DIR "${CMAKE_CURRENT_LIST_DIR}/lib/${ONNXRUNTIME_PREFIX}")
+-
+-    if(NOT EXISTS "${ONNXRUNTIME_DIR}")
+-        if(NOT EXISTS "download/${ONNXRUNTIME_FILENAME}")
+-            # Download onnxruntime release
+-            message("Downloading ${ONNXRUNTIME_URL}")
+-            file(DOWNLOAD "${ONNXRUNTIME_URL}" "download/${ONNXRUNTIME_FILENAME}")
+-        endif()
+-
+-        # Extract .zip or .tgz to a directory like lib/onnxruntime-linux-x64-1.14.1/
+-        file(ARCHIVE_EXTRACT INPUT "download/${ONNXRUNTIME_FILENAME}" DESTINATION "${CMAKE_CURRENT_LIST_DIR}/lib")
+-    endif()
++  )
+ endif()
+ 
++
+ # ---- espeak-ng ---
+ 
+ if(NOT DEFINED ESPEAK_NG_DIR)
+@@ -104,13 +50,16 @@ if(NOT DEFINED ESPEAK_NG_DIR)
+     ExternalProject_Add(
+         espeak_ng_external
+         PREFIX "${CMAKE_CURRENT_BINARY_DIR}/e"
+-        URL "https://github.com/rhasspy/espeak-ng/archive/refs/heads/master.zip"
+-        CMAKE_ARGS -DCMAKE_INSTALL_PREFIX:PATH=${ESPEAK_NG_DIR}
++        # URL "https://github.com/rhasspy/espeak-ng/archive/refs/heads/master.zip"
++        URL "https://github.com/csukuangfj/espeak-ng/archive/7251208ee427ef87e94f39d0e99b15d287224ed6.zip"
++        CMAKE_ARGS -DCMAKE_INSTALL_PREFIX:PATH=${CMAKE_INSTALL_PREFIX}
+         CMAKE_ARGS -DUSE_ASYNC:BOOL=OFF
+-        CMAKE_ARGS -DBUILD_SHARED_LIBS:BOOL=ON
++        CMAKE_ARGS -DBUILD_SHARED_LIBS:BOOL=${BUILD_SHARED_LIBS}
+         CMAKE_ARGS -DUSE_MBROLA:BOOL=OFF
+         CMAKE_ARGS -DUSE_LIBSONIC:BOOL=OFF
+         CMAKE_ARGS -DUSE_LIBPCAUDIO:BOOL=OFF
++        CMAKE_ARGS -DBUILD_ESPEAK_NG_EXE:BOOL=OFF
++        CMAKE_ARGS -DBUILD_ESPEAK_NG_TESTS:BOOL=OFF
+         CMAKE_ARGS -DUSE_KLATT:BOOL=OFF
+         CMAKE_ARGS -DUSE_SPEECHPLAYER:BOOL=OFF
+         CMAKE_ARGS -DEXTRA_cmn:BOOL=ON
+@@ -120,7 +69,6 @@ if(NOT DEFINED ESPEAK_NG_DIR)
+     add_dependencies(piper_phonemize espeak_ng_external)
+ endif()
+ 
+-
+ # ---- Declare library ----
+ 
+ target_include_directories(
+@@ -130,73 +78,30 @@ target_include_directories(
+     ${ONNXRUNTIME_DIR}/include
+ )
+ 
+-target_link_directories(
+-    piper_phonemize PUBLIC
+-    ${ESPEAK_NG_DIR}/lib
+-    ${ONNXRUNTIME_DIR}/lib
+-)
+-
+-target_link_libraries(
+-    piper_phonemize
+-    espeak-ng
+-    onnxruntime
+-)
+-
+-target_compile_features(piper_phonemize PUBLIC cxx_std_17)
+-
+-# ---- Declare executable ----
+-
+-add_executable(piper_phonemize_exe src/main.cpp src/phoneme_ids.cpp)
+-
+-if(NOT WIN32)
+-    set_property(TARGET piper_phonemize_exe PROPERTY OUTPUT_NAME piper_phonemize)
++if(DEFINED ENV{SHERPA_ONNXRUNTIME_INCLUDE_DIR})
++  target_include_directories(
++      piper_phonemize PUBLIC
++      $ENV{SHERPA_ONNXRUNTIME_INCLUDE_DIR}
++  )
+ endif()
+ 
+-target_compile_features(piper_phonemize_exe PUBLIC cxx_std_17)
+-
+-target_include_directories(
+-    piper_phonemize_exe PUBLIC
+-    "$<BUILD_INTERFACE:${PROJECT_SOURCE_DIR}/src>"
+-    ${ESPEAK_NG_DIR}/include
+-)
+-
+-target_link_directories(
+-    piper_phonemize_exe PUBLIC
+-    ${ESPEAK_NG_DIR}/lib
+-)
++if(EXISTS ${ESPEAK_NG_DIR}/lib)
++  target_link_directories(
++      piper_phonemize PUBLIC
++      ${ESPEAK_NG_DIR}/lib
++  )
++endif()
+ 
+-target_link_libraries(piper_phonemize_exe PUBLIC
++target_link_libraries(
+     piper_phonemize
+     espeak-ng
+ )
+ 
+-# ---- Declare test ----
+-
+-include(CTest)
+-enable_testing()
+-add_executable(test_piper_phonemize src/test.cpp src/phoneme_ids.cpp)
+-add_test(
+-    NAME test_piper_phonemize
+-    COMMAND test_piper_phonemize "${ESPEAK_NG_DIR}/share/espeak-ng-data" "${CMAKE_SOURCE_DIR}/etc/libtashkeel_model.ort"
+-)
+-
+-target_compile_features(test_piper_phonemize PUBLIC cxx_std_17)
+-
+-target_include_directories(
+-    test_piper_phonemize PUBLIC
+-    "$<BUILD_INTERFACE:${PROJECT_SOURCE_DIR}/src>"
+-    ${ESPEAK_NG_DIR}/include
+-)
+-
+-target_link_directories(
+-    test_piper_phonemize PUBLIC
+-    ${ESPEAK_NG_DIR}/lib
+-)
++if(NOT BUILD_SHARED_LIBS)
++  target_link_libraries(piper_phonemize ucd)
++endif()
+ 
+-target_link_libraries(test_piper_phonemize PUBLIC
+-    piper_phonemize
+-    espeak-ng
+-)
++target_compile_features(piper_phonemize PUBLIC cxx_std_17)
+ 
+ # ---- Declare install targets ----
+ 
+@@ -213,23 +118,7 @@ install(
+     PATTERN "*.h"
+     PATTERN "*.hpp")
+ 
+-install(
+-    TARGETS piper_phonemize_exe
+-    ARCHIVE DESTINATION ${CMAKE_INSTALL_BINDIR})
+-
+-install(
+-    FILES ${CMAKE_SOURCE_DIR}/etc/libtashkeel_model.ort
+-    TYPE DATA)
+-
+ # Dependencies
+ install(
+     DIRECTORY ${ESPEAK_NG_DIR}/
+     DESTINATION ${CMAKE_INSTALL_PREFIX})
+-
+-install(
+-    DIRECTORY ${ONNXRUNTIME_DIR}/include/
+-    DESTINATION ${CMAKE_INSTALL_INCLUDEDIR})
+-
+-install(
+-    DIRECTORY ${ONNXRUNTIME_DIR}/lib/
+-    DESTINATION ${CMAKE_INSTALL_LIBDIR})
+diff --git a/setup.py b/setup.py
+index 89ba52e..43af6d6 100644
+--- a/setup.py
++++ b/setup.py
+@@ -5,10 +5,19 @@ from pathlib import Path
+ from pybind11.setup_helpers import Pybind11Extension, build_ext
+ from setuptools import setup
+ 
++extra_link_args = []
++
++if platform.system() == 'Darwin':
++    extra_link_args.append('-Wl,-rpath,' + 'piper_phonemize')
++
+ _DIR = Path(__file__).parent
+-_ESPEAK_DIR = _DIR / "espeak-ng" / "build"
+-_LIB_DIR = _DIR / "lib" / f"Linux-{platform.machine()}"
+-_ONNXRUNTIME_DIR = _LIB_DIR / "onnxruntime"
++_ESPEAK_DIR = _DIR / "espeak-ng" / "my-build" / "install"
++_ONNXRUNTIME_DIR = _DIR / "my-build" / "install"
++
++import os
++os.system("pwd")
++os.system("ls -lh")
++os.system("ls -lh piper_phonemize")
+ 
+ __version__ = "1.2.0"
+ 
+@@ -25,6 +34,7 @@ ext_modules = [
+         include_dirs=[str(_ESPEAK_DIR / "include"), str(_ONNXRUNTIME_DIR / "include")],
+         library_dirs=[str(_ESPEAK_DIR / "lib"), str(_ONNXRUNTIME_DIR / "lib")],
+         libraries=["espeak-ng", "onnxruntime"],
++        extra_link_args = extra_link_args,
+     ),
+ ]
+ 
+@@ -34,14 +44,16 @@ setup(
+     author="Michael Hansen",
+     author_email="mike@rhasspy.org",
+     url="https://github.com/rhasspy/piper-phonemize",
+-    description="Phonemization libary used by Piper text to speech system",
++    description="Phonemization library used by Piper text to speech system",
+     long_description="",
+     packages=["piper_phonemize"],
+     package_data={
+         "piper_phonemize": [
+             str(p) for p in (_DIR / "piper_phonemize" / "espeak-ng-data").rglob("*")
+         ]
+-        + [str(_DIR / "libtashkeel_model.ort")]
++        + [str(_DIR / "libtashkeel_model.ort")] + [
++            str(p) for p in (_DIR / "piper_phonemize").rglob("*dylib*")
++        ]
+     },
+     include_package_data=True,
+     ext_modules=ext_modules,
+diff --git a/src/phonemize.cpp b/src/phonemize.cpp
+index c920a95..817eaa5 100644
+--- a/src/phonemize.cpp
++++ b/src/phonemize.cpp
+@@ -1,9 +1,9 @@
+ #include <map>
++#include <stdexcept>
+ #include <string>
+ #include <vector>
+ 
+ #include <espeak-ng/speak_lib.h>
+-#include <onnxruntime_cxx_api.h>
+ 
+ #include "phonemize.hpp"
+ #include "uni_algo.h"
+diff --git a/src/uni_algo.h b/src/uni_algo.h
+index 3f35a3d..8a2c183 100644
+--- a/src/uni_algo.h
++++ b/src/uni_algo.h
+@@ -64269,7 +64269,8 @@ UNI_ALGO_IMPL_NAMESPACE_END
+ 
+ //!#include "impl/impl_cpp_lib_version.h"
+ //!#include "impl/impl_unicode_version.h"
+-
++#undef major
++#undef minor
+ namespace una::version {
+ 
+ class library_v

@@ -1,0 +1,66 @@
+f6fed6c58b5e0998b8e68c6610125e2d07d595a7 2024-07-05 16:29:47 +0800 Fangjun Kuang
+    remove installation of ucd and espeak-ng
+69bf6927964fb042aeb827cfdf6082a30f5802eb 2024-02-07 14:29:28 +0800 Fangjun Kuang
+    Fix for web assembly
+a7edce01a69a57d42054da9145d1155fcba8b199 2024-02-06 11:52:28 +0800 Fangjun Kuang
+    Fix for webassembly used in sherpa-onnx
+8395a8c673313051736d6ce14f259627b3896a05 2023-12-05 11:03:32 +0800 Fangjun Kuang
+    Fix linking ucd
+7251208ee427ef87e94f39d0e99b15d287224ed6 2023-11-29 11:40:08 +0800 Fangjun Kuang
+    Add rpath
+c58d2a4a88e9a291ca448f046e15c6188cbd3b3a 2023-11-28 18:30:54 +0800 Fangjun Kuang
+    Fix building on windows
+2b20e6b2c2aadc701fb7831c113aa9dbcb2dbc24 2023-11-28 17:26:35 +0800 Fangjun Kuang
+    Fix include paths
+39669a6fa9309a4a7ba9284327484aa7b812d564 2023-11-28 14:30:02 +0800 Fangjun Kuang
+    Fix compiler warnings
+8593723f10cfd9befd50de447f14bf0a9d2a14a4 2023-11-27 15:00:32 -0600 Michael Hansen
+    Merge pull request #1 from csukuangfj/fix-ucd-cmake
+70d90003174e19ccc523285800611c8c607e347e 2023-11-27 22:22:38 +0800 Fangjun Kuang
+    Compile speech player conditionally
+6bfc5c8d6b3f65fb24a4cc8473bab41cc6fce1a9 2023-11-27 21:43:59 +0800 Fangjun Kuang
+    Fix for iOS
+d112cebb1a87aa4528b84dce583c3793c525202a 2023-11-27 21:03:37 +0800 Fangjun Kuang
+    Fix for cross compiling
+c857195d8a9bc492314b607e346fea154a21a901 2023-11-27 20:36:28 +0800 Fangjun Kuang
+    Fix building on Windows
+c97880fa9c1b1c2e0829514afefe72904b40fddb 2023-11-27 19:15:02 +0800 Fangjun Kuang
+    minor fixes
+74d33b85ee46b1891dc50c0b1b5c3d200478789f 2023-11-27 18:50:33 +0800 Fangjun Kuang
+    Fix building on Windows
+29cb7884488f42e18346221d082edb85b37a2bf3 2023-11-27 16:10:22 +0800 Fangjun Kuang
+    Don't redefine tolower and toupper.
+4b332e80d0d21c088aca35134148cfc35b4f4c36 2023-11-26 23:41:26 +0800 Fangjun Kuang
+    Support building shared library of ucd
+0f65aa301e0d6bae5e172cc74197d32a6182200f 2023-09-13 15:13:13 -0500 Michael Hansen
+    Add TranslateClauseWithTerminator to translate.h
+f58d34f54abd2cf746f17b0062668b136a5690f4 2023-09-09 12:40:24 -0500 Michael Hansen
+    Bump max home path size
+ad352377594fa69102ba28ffb87cc88d618b11e9 2023-09-09 12:26:26 -0500 Michael Hansen
+    Undo fix
+2c838d38daeef7cc0282f508cab39800e2f10ff9 2023-09-09 12:25:34 -0500 Michael Hansen
+    Fix relative to path home
+5c3a2e79c24f92cd408d067a9aa47553927ec891 2023-09-07 15:48:58 -0500 Michael Hansen
+    Use older ubuntu
+afb58b2e2260fbce6bc985749615a90d1dbfd399 2023-09-07 15:27:33 -0500 Michael Hansen
+    Fix windows name
+82b034c76e8cc8ac724b77d8510d21ae2ca806da 2023-09-07 15:17:42 -0500 Michael Hansen
+    Move to main
+027d19a39f233088b8fee4e83397662cd94f84fa 2023-09-07 15:15:29 -0500 Michael Hansen
+    Multi-platform build
+6fd1834efbb19c28f0bad5328b409ce00582fee1 2023-09-07 13:46:44 -0500 Michael Hansen
+    Fix asset path
+d6b9ee88cc0e65154825d6d628a807ce885721ab 2023-09-07 13:40:52 -0500 Michael Hansen
+    Add upload
+7e061c4ffb60e4fef14a44bdd157ad4b90e3e26b 2023-09-07 13:31:13 -0500 Michael Hansen
+    No line breaks
+a5f63608c2877fa1639f2aa3d00b1997cbd96347 2023-09-07 13:27:10 -0500 Michael Hansen
+    Update workflow
+efd3c9048fff1b6ab6bf0ff28cf32d3df594769a 2023-09-07 13:26:58 -0500 Michael Hansen
+    Fix tests
+7cc6ac2a63a110a49c0d3ae5e105d0ef982d5be7 2023-08-28 15:38:55 -0500 Michael Hansen
+    Start with Windows workflow
+61504f6b76bf9ebbb39b07d21cff2a02b87c99ff 2023-05-24 14:38:24 -0500 Michael Hansen
+    Add Python test
+ba13f633722bac14cf7240f2de3222ac2ea5ece1 2023-05-24 14:05:13 -0500 Michael Hansen
+    Add espeak_TextToPhonemesWithTerminator

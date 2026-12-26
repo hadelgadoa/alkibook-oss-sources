@@ -1,0 +1,24 @@
+ce178ab21436ff4eebebed89060403a61d7e88253ab87204e71f3cf443b65bc8 *./COMPILAR.md
+3e64b45656c7f53bd08f6228618cf49e9a4cdfcc3fd1c2d88dd58610c5dafab1 *./OFERTA_ESCRITA.md
+99fa9f354d315646ca183f4a2fa65f8ae306a7b5fdcc9713fcea2580f7d5f46c *./README.md
+abe6584d7ee56829e8f4b5fbda3b50ecdf49a13be8e413a78d1b0d5d5c019982 *./fuentes/dependencias/cppinyin-0.10.tar.gz
+03e5264687f0efaef05487a07d49c3f4c0f743347bfbf825df4b30cc75ac5288 *./fuentes/dependencias/cppjieba-sherpa-onnx-2024-04-19.tar.gz
+8586084f71f9bde545ee7fa6d00288b264a2b7ac3607b974e54d13e7162c1c72 *./fuentes/dependencias/eigen-3.4.0.tar.gz
+70cbf4050e7a014aae19140b05e57249da4720f56128459fbe3a93beaf971ae6 *./fuentes/dependencias/espeak-ng-f6fed6c58b5e0998b8e68c6610125e2d07d595a7.zip
+abab51448a3cb54272aae07522970306e0b2cc6479d59d7b19e7aee4d6cedd33 *./fuentes/dependencias/hclust-cpp-2024-09-29.tar.gz
+a3d602edc1f422acfe663153faf3f0a716305ec1f95b8fcf9d28d301d6827309 *./fuentes/dependencias/kaldi-decoder-0.2.10.tar.gz
+b292ddd1fa121f28371d11c14dd016c59c54b3f0dbb2bb2cfdc82d562564d0f5 *./fuentes/dependencias/kaldi-native-fbank-1.22.1.tar.gz
+c4b701a23a400bda8032586b02c7e0d5e813a765832df60c23e6df9e62b010f4 *./fuentes/dependencias/kaldifst-1.7.17.tar.gz
+497103e664168ebe39580b757adbe616f6cf85a16572af581ca7bc42d0ab13fd *./fuentes/dependencias/kissfft-febd4caeed32e33ad8b2e0bb5ea77542c40f18ec.zip
+5c98e82cc509c5618502dde4860b8ea04d843850ed57e6d6b590b644b268853d *./fuentes/dependencias/openfst-sherpa-onnx-2024-06-19.tar.gz
+89641a46489a4898754643ce57bda9c9b54b4ca46485fdc02bf0dc84b866645d *./fuentes/dependencias/piper-phonemize-78a788e0b719013401572d70fef372e77bff8e43.zip
+1748a822060a35baa9f6609f84efc8eb54dc0e74b9ece3d82367b7119fdc75af *./fuentes/dependencias/simple-sentencepiece-0.7.tar.gz
+e42407f98a593b832ca0e7275166a20184a925e484fe94a4196f0ef84bac32a8 *./fuentes/onnxruntime/onnxruntime-android-1.17.1.zip
+cc1b570dba48b7a301eb44aa2d241364d7e23a756d268e51b178bfb13bd941c1 *./fuentes/sherpa-onnx/sherpa-onnx-v1.12.14-26aa2fa9.tar.gz
+0b383d5a63da644f628d99c33976ea6487ed89aaa59f0b3257992deac1171e6b *./licencias/GPL-3.0.txt
+fdeb28da375604f0fd73fc28f97e79f0aa8d528f0c887fd6e9f31e1ccb4d48d2 *./modificaciones/espeak-ng_2f2831d9..f6fed6c5.patch
+50b4b84ceb82b9fee73cd1316f7cbf11f768e019a20651f945141ba0961a5513 *./modificaciones/espeak-ng_commits.txt
+ac6381609315f5482ca0f13805bf60bd5176b0a15b8680d106f13c46d48a1f43 *./modificaciones/piper-phonemize_commits.txt
+08ed401ee7f2fd09317c2ba444f72ff614bf5fece2f4c4105d80eb359b4a8928 *./modificaciones/piper-phonemize_fccd4f33..78a788e0.patch
+# Adjunto de la publicación «ONNX Runtime 1.17.1 (código fuente)» (no está en el árbol de Git; 233 MB). SHA-256 declarado por Duet, PENDIENTE de verificar con el archivo recibido:
+88335a1ccbccccb35d5d3aaadee090a9745cf90d97ca87c4a3ac5c4b694b7b17  onnxruntime-v1.17.1-src.tar.gz
