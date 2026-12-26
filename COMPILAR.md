@@ -1,6 +1,6 @@
 # Cómo se compilan las bibliotecas de sherpa-onnx 1.12.14 incluidas en AlkiBook 1.0.0 a 1.3.0 (1.0.0 a 1.0.3 sin verificar)
 
-> **BORRADOR PRIVADO. No publicado.**
+
 
 AlkiBook no compiló estas bibliotecas: usó el AAR oficial que publica el proyecto sherpa-onnx en su versión v1.12.14. Estas instrucciones describen cómo lo compila ese proyecto, según los scripts de la etiqueta `v1.12.14` incluidos en `fuentes/sherpa-onnx/` (`build-android-arm64-v8a.sh`, `build-android-armv7-eabi.sh` y `.github/workflows/android.yaml`).
 

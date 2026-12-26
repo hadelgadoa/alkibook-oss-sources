@@ -1,7 +1,7 @@
 705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da *./.gitattributes
-7c7a703cf9644b02d9fbd0b992db0250a7f4d29bf74285b21aaf02efd0e3cf4c *./COMPILAR.md
-d1ddf955f60d40d7d996ecf11c03647403fa0858777e431ae1a7a433d50cc822 *./OFERTA_ESCRITA.md
-4dd888cb100ec0e613bf9f9fadf1133f44e59ee8adfe1ba93fa1cf6d621c6fb0 *./README.md
+12a7f481f5755a2f6328c21da7df74d3fea6cf2bfeb9f7eedb797d2418566e6a *./COMPILAR.md
+7cfc5f77039a3a12e25dc006e6ede5abcbc8c60b0a7549fca6bf556c520f2e42 *./OFERTA_ESCRITA.md
+69afd8628694580c56738c0bde4c8181495d89d574d0e3ef0dc0e41eb21bab56 *./README.md
 abe6584d7ee56829e8f4b5fbda3b50ecdf49a13be8e413a78d1b0d5d5c019982 *./fuentes/dependencias/cppinyin-0.10.tar.gz
 03e5264687f0efaef05487a07d49c3f4c0f743347bfbf825df4b30cc75ac5288 *./fuentes/dependencias/cppjieba-sherpa-onnx-2024-04-19.tar.gz
 8586084f71f9bde545ee7fa6d00288b264a2b7ac3607b974e54d13e7162c1c72 *./fuentes/dependencias/eigen-3.4.0.tar.gz

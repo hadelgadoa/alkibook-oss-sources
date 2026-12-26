@@ -2,15 +2,15 @@
 
 El medio principal es la descarga directa y gratis desde este repositorio. La oferta por correo es un complemento para quien no pueda descargarlo.
 
-> **BORRADOR PRIVADO. No publicado.** Para la ficha de Google Play, las notas de la versión, el sitio de la política de privacidad o un correo, según decida el titular.
+> Texto de la oferta, para la ficha de Google Play, las notas de la versión, el sitio de la política de privacidad o un correo.
 
 **Texto corto (ficha de Play o notas de la versión):**
 
-> Las versiones 1.0.0 a 1.3.0 de AlkiBook incluían o pueden haber incluido eSpeak NG (GNU GPL v3 o posterior) dentro de la biblioteca sherpa-onnx 1.12.14. Su código fuente correspondiente, tal como lo hemos reunido (con las limitaciones declaradas en el README), está disponible gratis en github.com/hadelgadoa/alkibook-oss-sources [repositorio en preparación; se publicará con la aprobación del titular]. Desde la versión 1.4.0, AlkiBook ya no lo incluye.
+> Las versiones 1.0.0 a 1.3.0 de AlkiBook incluían o pueden haber incluido eSpeak NG (GNU GPL v3 o posterior) dentro de la biblioteca sherpa-onnx 1.12.14. Su código fuente correspondiente, tal como lo hemos reunido (con las limitaciones declaradas en el README), está disponible gratis en github.com/hadelgadoa/alkibook-oss-sources. Desde la versión 1.4.0, AlkiBook ya no lo incluye.
 
 **Texto de la oferta (para la página y para quien la pida):**
 
-> Durante al menos tres años desde el fecha en que 1.4.0 reemplace a 1.3.0 [1.3.0 sigue en distribución al 26-12-2026; la fecha se añadirá cuando ocurra], cualquier persona que tenga una copia de AlkiBook 1.0.0 a 1.3.0 puede obtener gratis el código fuente correspondiente de eSpeak NG y de las demás bibliotecas incluidas en sherpa-onnx 1.12.14, en github.com/hadelgadoa/alkibook-oss-sources [repositorio en preparación; se publicará con la aprobación del titular], o pedirlo a alkimiaproducts@gmail.com. Si lo pides por correo y no puedes descargarlo, te lo enviamos por otro medio sin costo.
+> Durante al menos tres años desde el fecha en que 1.4.0 reemplace a 1.3.0 [1.3.0 sigue en distribución al 26-12-2026; la fecha se añadirá cuando ocurra], cualquier persona que tenga una copia de AlkiBook 1.0.0 a 1.3.0 puede obtener gratis el código fuente correspondiente de eSpeak NG y de las demás bibliotecas incluidas en sherpa-onnx 1.12.14, en github.com/hadelgadoa/alkibook-oss-sources, o pedirlo a alkimiaproducts@gmail.com. Si lo pides por correo y no puedes descargarlo, te lo enviamos por otro medio sin costo.
 
 **English:**
 

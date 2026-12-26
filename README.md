@@ -2,7 +2,7 @@
 
 ## Código fuente de los componentes de terceros de AlkiBook 1.0.0 a 1.3.0
 
-> **BORRADOR PRIVADO. No publicado.** Contenido preparado para el repositorio `github.com/hadelgadoa/alkibook-oss-sources` (inicialmente privado). Quedan marcados «[PENDIENTE: …]» solo los datos que dependen de hechos aún no ocurridos o de la aprobación del titular.
+>  **Estado (26-dic-2026):** publicación de regularización de las versiones anteriores de AlkiBook. Está en curso la recopilación de los submódulos y dependencias de compilación de ONNX Runtime, y la fecha de reemplazo de 1.3.0 se añadirá cuando ocurra. Este repositorio no declara cerrado el cumplimiento jurídico de esas versiones.
 
 Este repositorio contiene **solo código de terceros**: el código fuente correspondiente de los componentes que se distribuyeron dentro de AlkiBook, sus modificaciones, sus licencias y las instrucciones para compilarlos. No contiene código de AlkiBook.
 
@@ -82,7 +82,7 @@ AlkiBook se distribuyó por internet, a través de Google Play. Por eso el códi
 
 - **Descarga directa y gratis**, sin cuenta ni registro: botón «Code» > «Download ZIP» de GitHub, o cada archivo por separado. Todos los archivos están en este repositorio, salvo el código fuente de ONNX Runtime (231 MB; 231.228.571 bytes), que por su tamaño está adjunto a la publicación «ONNX Runtime 1.17.1 (código fuente)» en la sección «Releases» de este mismo repositorio.
 - **Sin costo:** no se cobra nada por el código fuente y no hace falta comprar ni instalar nada para descargarlo.
-- **Indicaciones junto a la app:** la ficha de AlkiBook en Google Play y las notas de la versión 1.4.0 dicen dónde está este repositorio. Estas indicaciones se activarán cuando el titular publique este repositorio.
+- **Indicaciones junto a la app:** la ficha de AlkiBook en Google Play y las notas de la versión 1.4.0 dicen dónde está este repositorio. La ficha de AlkiBook en Google Play, las notas de versión y el sitio oficial indicarán dónde está este repositorio cuando se actualicen.
 - **Huellas:** `SHA256SUMS.txt` permite comprobar que cada archivo es el que corresponde.
 
 Además, quien no pueda descargarlo puede pedirlo por correo (ver «Disponibilidad y contacto»). Esa oferta complementa la descarga directa; no la reemplaza.
